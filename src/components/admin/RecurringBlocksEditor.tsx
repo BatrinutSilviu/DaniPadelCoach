@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TimeSelect from "@/components/TimeSelect";
 import { Plus, Repeat, Trash2 } from "lucide-react";
 import { DAY_NAMES_RO, formatDateRo, todayDateStr } from "@/lib/date";
 
@@ -130,15 +131,7 @@ export default function RecurringBlocksEditor() {
         </div>
         <div>
           <label htmlFor="block-time" className="admin-label">Ora de început</label>
-          <input
-            id="block-time"
-            type="time"
-            step={1800}
-            required
-            className="admin-input"
-            value={startTime}
-            onChange={(e) => setStartTime(e.target.value)}
-          />
+          <TimeSelect id="block-time" step={30} required value={startTime} onChange={setStartTime} />
         </div>
         <div className="min-[380px]:col-span-2">
           <label htmlFor="block-label" className="admin-label">Pentru cine / notă (opțional)</label>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TimeSelect from "@/components/TimeSelect";
 import { Plus, Trash2 } from "lucide-react";
 import { formatDateRo, todayDateStr } from "@/lib/date";
 import { venueNames } from "@/lib/site";
@@ -117,12 +118,7 @@ export default function EventsEditor() {
           </div>
           <div>
             <label className="admin-label">Ora (opțional)</label>
-            <input
-              type="time"
-              className="admin-input"
-              value={startTime}
-              onChange={(e) => setStartTime(e.target.value)}
-            />
+            <TimeSelect value={startTime} onChange={setStartTime} />
           </div>
           <div className="min-[380px]:col-span-2">
             <label className="admin-label">Locație</label>

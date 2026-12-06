@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import TimeSelect from "@/components/TimeSelect";
 import { Plus, Trash2 } from "lucide-react";
 import { DAY_NAMES_RO, formatDateRo } from "@/lib/date";
 import { venueNames } from "@/lib/site";
@@ -242,21 +243,11 @@ export default function AvailabilityEditor() {
           </div>
           <div>
             <label className="admin-label">De la</label>
-            <input
-              type="time"
-              className="admin-input"
-              value={ruleStart}
-              onChange={(e) => setRuleStart(e.target.value)}
-            />
+            <TimeSelect value={ruleStart} onChange={setRuleStart} allowEmpty={false} />
           </div>
           <div>
             <label className="admin-label">Până la</label>
-            <input
-              type="time"
-              className="admin-input"
-              value={ruleEnd}
-              onChange={(e) => setRuleEnd(e.target.value)}
-            />
+            <TimeSelect value={ruleEnd} onChange={setRuleEnd} allowEmpty={false} />
           </div>
           <VenueSelect value={ruleLocation} onChange={setRuleLocation} />
           <button
@@ -350,21 +341,11 @@ export default function AvailabilityEditor() {
             <>
               <div>
                 <label className="admin-label">De la</label>
-                <input
-                  type="time"
-                  className="admin-input"
-                  value={exStart}
-                  onChange={(e) => setExStart(e.target.value)}
-                />
+                <TimeSelect value={exStart} onChange={setExStart} allowEmpty={false} />
               </div>
               <div>
                 <label className="admin-label">Până la</label>
-                <input
-                  type="time"
-                  className="admin-input"
-                  value={exEnd}
-                  onChange={(e) => setExEnd(e.target.value)}
-                />
+                <TimeSelect value={exEnd} onChange={setExEnd} allowEmpty={false} />
               </div>
               <VenueSelect value={exLocation} onChange={setExLocation} />
               <KidsCheckbox checked={exKids} onChange={setExKids} />
