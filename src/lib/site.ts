@@ -1,5 +1,9 @@
 // All editable site content lives here.
 
+export const SITE_URL = "https://padelacademy.activetimisoara.ro";
+/** The photo shown when the site's link is shared. */
+export const PREVIEW_IMAGE = "/photos/training/training-7.jpg";
+
 export const contact = {
   phoneDisplay: "0752 588 841",
   phoneHref: "tel:+40752588841",
